@@ -1,0 +1,173 @@
+<section class="contact section" aria-labelledby="contact-title">
+  <div class="container container-narrow">
+    <app-section-heading
+      appReveal
+      [label]="'contact.label' | translate"
+      [heading]="'contact.title' | translate"
+      [subtext]="'contact.subtitle' | translate"
+      [centered]="true"
+    />
+
+    <!-- Quick Direct Reach Options -->
+    <div class="contact__quick-reach" appReveal [revealDelay]="100">
+      <div class="contact__email-bar">
+        <span class="contact__email-address">{{ config.email }}</span>
+        <button type="button" class="contact__copy-btn" (click)="copyEmail()">
+          @if (copiedEmail()) {
+            ✓ {{ 'contact.emailCopied' | translate }}
+          } @else {
+            📋 {{ 'contact.copyEmail' | translate }}
+          }
+        </button>
+      </div>
+    </div>
+
+    <div class="contact__content" appReveal [revealDelay]="200">
+      @if (submitted()) {
+        <!-- Success State -->
+        <div class="contact__success">
+          <div class="contact__success-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3 class="contact__success-title">{{ 'contact.successTitle' | translate }}</h3>
+          <p class="contact__success-text">{{ 'contact.successText' | translate }}</p>
+          <button type="button" class="contact__success-btn" (click)="submitted.set(false)">
+            {{ 'contact.sendAnother' | translate }}
+          </button>
+        </div>
+      } @else {
+        <!-- Contact Form -->
+        <form
+          class="contact__form"
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          novalidate
+        >
+          <div class="contact__row">
+            <div class="contact__field">
+              <label for="contact-name" class="contact__label">{{ 'contact.name' | translate }}</label>
+              <input
+                id="contact-name"
+                type="text"
+                class="contact__input"
+                [class.error]="isFieldInvalid('name')"
+                formControlName="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+              @if (isFieldInvalid('name')) {
+                <span class="contact__error" role="alert">{{ getFieldError('name') }}</span>
+              }
+            </div>
+
+            <div class="contact__field">
+              <label for="contact-email" class="contact__label">{{ 'contact.email' | translate }}</label>
+              <input
+                id="contact-email"
+                type="email"
+                class="contact__input"
+                [class.error]="isFieldInvalid('email')"
+                formControlName="email"
+                placeholder="Enter your work email (e.g. name@company.com)"
+                autocomplete="email"
+              />
+              @if (isFieldInvalid('email')) {
+                <span class="contact__error" role="alert">{{ getFieldError('email') }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="contact__field">
+            <label for="contact-subject" class="contact__label">{{ 'contact.subject' | translate }}</label>
+            <input
+              id="contact-subject"
+              type="text"
+              class="contact__input"
+              [class.error]="isFieldInvalid('subject')"
+              formControlName="subject"
+              placeholder="e.g. Senior Software Engineer Opportunity"
+            />
+            @if (isFieldInvalid('subject')) {
+              <span class="contact__error" role="alert">{{ getFieldError('subject') }}</span>
+            }
+          </div>
+
+          <div class="contact__field">
+            <label for="contact-message" class="contact__label">{{ 'contact.message' | translate }}</label>
+            <textarea
+              id="contact-message"
+              class="contact__input contact__textarea"
+              [class.error]="isFieldInvalid('message')"
+              formControlName="message"
+              placeholder="Please share details about your team, project, or technical vision..."
+              rows="5"
+            ></textarea>
+            @if (isFieldInvalid('message')) {
+              <span class="contact__error" role="alert">{{ getFieldError('message') }}</span>
+            }
+          </div>
+
+          <div class="contact__submit">
+            <app-button
+              variant="primary"
+              type="submit"
+              [disabled]="submitting()"
+              [showArrow]="!submitting()"
+              [label]="submitting() ? ('contact.sending' | translate) : ('contact.send' | translate)"
+            />
+            <button
+              type="button"
+              class="contact__mailto-btn"
+              (click)="sendDirectEmail()"
+              title="Open pre-filled message in Gmail or default mail client"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <span>Send via Gmail / Mail Client</span>
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+
+    <!-- Direct Social Action Cards -->
+    <div class="contact__social" appReveal [revealDelay]="300">
+      <span class="contact__social-heading">{{ 'contact.directReach' | translate }}</span>
+      <div class="contact__social-links">
+        @for (link of config.socialLinks; track link.label) {
+          <a
+            class="contact__social-card"
+            [href]="link.url"
+            [target]="link.url.startsWith('mailto') ? null : '_blank'"
+            [rel]="link.url.startsWith('mailto') ? null : 'noopener noreferrer'"
+            [attr.aria-label]="link.ariaLabel"
+          >
+            @switch (link.icon) {
+              @case ('linkedin') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                </svg>
+              }
+              @case ('github') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+              }
+              @case ('mail') {
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              }
+            }
+            <span class="contact__social-label">{{ link.label }}</span>
+            <span class="contact__social-arrow">↗</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

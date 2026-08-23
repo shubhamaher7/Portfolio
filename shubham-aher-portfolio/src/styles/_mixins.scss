@@ -1,0 +1,125 @@
+// =============================================================================
+// Mixins — Responsive Breakpoints & Utilities
+// =============================================================================
+
+@use 'sass:map';
+@use 'sass:list';
+
+// --- Breakpoints ---
+$breakpoints: (
+  'xs': 320px,
+  'sm': 480px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  'xxl': 1440px,
+  'xxxl': 1920px,
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: (map.get($breakpoints, $breakpoint) - 1px)) {
+      @content;
+    }
+  }
+}
+
+// --- Container ---
+@mixin container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+
+  @include respond-to('md') {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  @include respond-to('xl') {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+}
+
+@mixin container-narrow {
+  @include container;
+  max-width: var(--max-width-narrow);
+}
+
+// --- Section ---
+@mixin section-padding {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+
+  @include respond-to('md') {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+  }
+
+  @include respond-to('lg') {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+  }
+}
+
+// --- Flex Helpers ---
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// --- Hover ---
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// --- Truncate ---
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// --- Glassmorphism ---
+@mixin glass($blur: 12px, $opacity: 0.8) {
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// --- Transition ---
+@mixin transition($properties...) {
+  $transitions: ();
+  @each $property in $properties {
+    $transitions: list.append($transitions, $property var(--transition-base), comma);
+  }
+  transition: $transitions;
+}

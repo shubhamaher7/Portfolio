@@ -1,0 +1,536 @@
+@use '../../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px var(--space-6) 60px;
+  overflow: hidden;
+
+  @include respond-to('md') {
+    padding: 100px var(--space-8) 80px;
+  }
+
+  // --- Background Layer ---
+  &__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  &__radial-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 850px;
+    height: 600px;
+    background: radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.12) 0%,
+      rgba(139, 92, 246, 0.04) 40%,
+      transparent 70%
+    );
+    filter: blur(50px);
+
+    [data-theme='light'] & {
+      background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.08) 0%,
+        rgba(139, 92, 246, 0.02) 40%,
+        transparent 70%
+      );
+    }
+  }
+
+  &__radial-glow-secondary {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 650px;
+    height: 450px;
+    background: radial-gradient(
+      circle,
+      rgba(139, 92, 246, 0.12) 0%,
+      rgba(59, 130, 246, 0.04) 50%,
+      transparent 70%
+    );
+    filter: blur(60px);
+  }
+
+  &__grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+
+    [data-theme='light'] & {
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+  }
+
+  // --- Main Container ---
+  &__container {
+    position: relative;
+    z-index: 1;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  // --- Top Status Badge ---
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 7px 18px;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-5);
+    user-select: none;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+
+    @include hover {
+      border-color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    &-pulse {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background-color: #10b981;
+    }
+
+    &-ping {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-full);
+      background-color: rgba(16, 185, 129, 0.4);
+      animation: pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    &-text {
+      font-size: 0.82rem;
+      font-weight: var(--font-weight-medium);
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+    }
+  }
+
+  // --- Headings & Typewriter ---
+  &__heading-group {
+    margin-bottom: var(--space-4);
+  }
+
+  &__greeting {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.02em;
+
+    &-name {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+  }
+
+  &__title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: 2.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25em;
+
+    @include respond-to('md') {
+      font-size: 3.4rem;
+      min-height: 2.4em;
+    }
+
+    @include respond-to('lg') {
+      font-size: 3.8rem;
+    }
+  }
+
+  &__title-prefix {
+    color: var(--text-primary);
+  }
+
+  &__typed-text {
+    color: var(--color-accent);
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  &__typed-cursor {
+    color: var(--color-accent);
+    font-weight: 300;
+    margin-left: 2px;
+    animation: blinkCursor 0.9s infinite;
+    -webkit-text-fill-color: var(--color-accent);
+  }
+
+  @keyframes blinkCursor {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  // --- Current Position Callout ---
+  &__current-position {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__current-text {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__company-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background-color: var(--color-accent-subtle);
+    border: 1px solid var(--color-accent-muted);
+    border-radius: var(--radius-full);
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  // --- Authentic Bio ---
+  &__bio {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 740px;
+    margin: 0 auto var(--space-8);
+
+    @include respond-to('md') {
+      font-size: 1.18rem;
+    }
+  }
+
+  // --- Actions ---
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  // --- Career Goal & Vision Callout ---
+  &__vision {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 760px;
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--color-accent-muted);
+    border-left: 4px solid #8b5cf6;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
+    margin-bottom: var(--space-10);
+    text-align: left;
+    @include glass(12px);
+
+    &-icon {
+      color: #8b5cf6;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &-text {
+      font-size: 0.98rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin: 0;
+
+      ::ng-deep .hero__highlight-term,
+      .hero__highlight-term {
+        color: var(--color-accent);
+        font-weight: 600;
+      }
+    }
+  }
+
+  // =========================================================================
+  // Technology Tree & 3D Orbit Planetary Visual (Illustration Match)
+  // =========================================================================
+  &__tree-system {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+    margin-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+  }
+
+  // --- Top Canopy Row Nodes (Tree Leaves) ---
+  &__tree-canopy {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: -50px;
+  }
+
+  &__canopy-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    @include respond-to('md') {
+      gap: 22px;
+    }
+
+    &--top {
+      max-width: 680px;
+    }
+
+    &--mid {
+      max-width: 580px;
+    }
+  }
+
+  .tech-icon-node {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-primary);
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    @include transition(transform, border-color, box-shadow);
+
+    @include hover {
+      transform: translateY(-4px) scale(1.12);
+      border-color: #8b5cf6;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+
+      .tech-tooltip {
+        opacity: 1;
+        transform: translate(-50%, -8px);
+        visibility: visible;
+      }
+    }
+
+    .tech-abbr {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+
+      &--ts { color: #3178c6; }
+      &--js { color: #eab308; }
+      &--scss { color: #cd6799; font-size: 0.65rem; }
+    }
+
+    .tech-tooltip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      background-color: #181825;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 10;
+    }
+  }
+
+  // --- SVG Tree Canvas & Planetary Orbit Structure ---
+  &__tree-canvas {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include respond-below('sm') {
+      height: 340px;
+    }
+  }
+
+  &__tree-svg-art {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  // --- Center Monogram Planet Sphere ---
+  &__center-core {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__center-pulse {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: var(--radius-full);
+    background: radial-gradient(
+      circle,
+      rgba(139, 92, 246, 0.4) 0%,
+      rgba(99, 102, 241, 0.1) 60%,
+      transparent 80%
+    );
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  &__center-sphere {
+    width: 110px;
+    height: 110px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #8b5cf6 100%);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+      0 0 50px rgba(139, 92, 246, 0.8),
+      inset 0 0 20px rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+
+    @include hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 70px rgba(139, 92, 246, 1),
+        inset 0 0 24px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  &__monogram {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.8);
+    font-family: inherit;
+  }
+
+  // --- Scroll Cue ---
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+
+    @include hover {
+      opacity: 1;
+    }
+
+    &-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    &-mouse {
+      width: 20px;
+      height: 32px;
+      border: 2px solid var(--text-tertiary);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    &-wheel {
+      width: 3px;
+      height: 6px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+      animation: float 1.6s ease-in-out infinite;
+    }
+  }
+}

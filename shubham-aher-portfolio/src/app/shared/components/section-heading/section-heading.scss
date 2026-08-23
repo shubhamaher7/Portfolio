@@ -1,0 +1,44 @@
+@use '../../../../styles/mixins' as *;
+
+.section-heading {
+  margin-bottom: var(--space-12);
+
+  &.center {
+    text-align: center;
+  }
+
+  &__label {
+    display: inline-block;
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+    letter-spacing: var(--letter-spacing-wider);
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+
+  &__title {
+    font-size: var(--font-h2);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    margin-bottom: var(--space-4);
+
+    @include respond-below('md') {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__subtext {
+    font-size: var(--font-body);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    max-width: 600px;
+
+    .center & {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}

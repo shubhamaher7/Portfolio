@@ -1,0 +1,164 @@
+<section class="experience section" aria-labelledby="experience-title">
+  <div class="container">
+    <app-section-heading
+      appReveal
+      [label]="'experience.label' | translate"
+      [heading]="'experience.title' | translate"
+      [subtext]="'experience.subtitle' | translate"
+    />
+
+    <!-- Modern Editorial Timeline -->
+    <div class="timeline">
+      <div class="timeline__track" aria-hidden="true"></div>
+
+      @for (exp of experiences; track exp.id; let i = $index) {
+        <article class="timeline__entry" appReveal [revealDelay]="i * 120">
+          <!-- Timeline Indicator Node -->
+          <div class="timeline__marker" aria-hidden="true">
+            <span class="timeline__marker-dot"></span>
+          </div>
+
+          <!-- Timeline Content Panel -->
+          <div class="timeline__panel">
+            <div class="timeline__header">
+              <div class="timeline__role-group">
+                <h3 class="timeline__role">{{ exp.role }}</h3>
+                <span class="timeline__company">{{ exp.company }}</span>
+              </div>
+              <div class="timeline__badge-group">
+                <span class="timeline__period">{{ exp.duration }}</span>
+                <span class="timeline__location">{{ exp.location }}</span>
+              </div>
+            </div>
+
+            <p class="timeline__summary">{{ exp.description }}</p>
+
+            <!-- Responsibilities Bullet List -->
+            <div class="timeline__details">
+              <ul class="timeline__bullet-list">
+                @for (item of exp.responsibilities; track item) {
+                  <li class="timeline__bullet-item">{{ item }}</li>
+                }
+              </ul>
+            </div>
+
+            <!-- Action to Open Achievements Modal -->
+            <div class="timeline__actions">
+              <button
+                type="button"
+                class="timeline__modal-btn"
+                (click)="openAchievementsModal(exp)"
+                [attr.aria-label]="'View Key Impact and Achievements for ' + exp.role"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>View Key Impact & Achievements</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Tech Badges -->
+            <div class="timeline__techs">
+              @for (tech of exp.technologies; track tech) {
+                <app-tech-badge [label]="tech" [small]="true" />
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <!-- Key Impact & Achievements Interactive Modal Dialog -->
+  @if (activeModalExp(); as modalExp) {
+    <div
+      class="exp-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="'modal-title-' + modalExp.id"
+      (click)="closeModal()"
+    >
+      <div class="exp-modal__backdrop" aria-hidden="true"></div>
+
+      <div class="exp-modal__dialog" (click)="$event.stopPropagation()">
+        <!-- Modal Header -->
+        <div class="exp-modal__header">
+          <div class="exp-modal__title-group">
+            <span class="exp-modal__badge">{{ modalExp.company }} · {{ modalExp.duration }}</span>
+            <h3 [id]="'modal-title-' + modalExp.id" class="exp-modal__title">{{ modalExp.role }}</h3>
+            <span class="exp-modal__location">{{ modalExp.location }}</span>
+          </div>
+
+          <button
+            type="button"
+            class="exp-modal__close-btn"
+            (click)="closeModal()"
+            aria-label="Close modal"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="exp-modal__body">
+          <!-- Quantitative Stat Cards -->
+          @if (modalExp.keyMetrics && modalExp.keyMetrics.length) {
+            <div class="exp-modal__metrics-grid">
+              @for (metric of modalExp.keyMetrics; track metric.label) {
+                <div class="exp-modal__metric-card">
+                  <span class="exp-modal__metric-val">{{ metric.value }}</span>
+                  <span class="exp-modal__metric-lbl">{{ metric.label }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Detailed Achievements Section -->
+          @if (modalExp.achievements && modalExp.achievements.length) {
+            <div class="exp-modal__achievements-section">
+              <h4 class="exp-modal__section-heading">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                Key Engineering Achievements & Impact
+              </h4>
+
+              <ul class="exp-modal__achievements-list">
+                @for (ach of modalExp.achievements; track ach) {
+                  <li class="exp-modal__achievement-item">
+                    <span class="exp-modal__achievement-check">✓</span>
+                    <span>{{ ach }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <!-- Core Technologies Used -->
+          <div class="exp-modal__tech-section">
+            <h5 class="exp-modal__tech-heading">Technologies & Frameworks</h5>
+            <div class="exp-modal__tech-pills">
+              @for (tech of modalExp.technologies; track tech) {
+                <app-tech-badge [label]="tech" [small]="true" />
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="exp-modal__footer">
+          <button type="button" class="exp-modal__btn-close" (click)="closeModal()">
+            Close Details
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

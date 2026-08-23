@@ -1,0 +1,126 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "contact": "Contacto",
+    "resume": "Currículum",
+    "status": "Disponible para Roles Senior"
+  },
+  "hero": {
+    "badge": "Disponible para Oportunidades",
+    "greeting": "Hola, soy",
+    "name": "Shubham Aher",
+    "prefix": "Soy",
+    "roles": [
+      "Ingeniero de Software",
+      "Desarrollador Frontend",
+      "Desarrollador Backend",
+      "Ingeniero Cloud & Full-Stack"
+    ],
+    "currentRolePrefix": "Actualmente soy Ingeniero de Software en",
+    "currentCompany": "Capgemini",
+    "bio": "Un ingeniero de software autodidacta con más de 3 años de experiencia en la industria. Creo productos digitales intuitivos y de alto impacto que equilibran las necesidades del usuario con los objetivos del negocio.",
+    "vision": "Actualmente busco unirme a un <span class=\"hero__highlight-term\">equipo multifuncional</span> que valore mejorar la vida de las personas a través de ingeniería de software escalable y de alto rendimiento.",
+    "ctaWork": "Ver Proyectos",
+    "ctaResume": "Descargar CV",
+    "ctaContact": "Contactar",
+    "scroll": "Desplázate para explorar"
+  },
+  "about": {
+    "label": "SOBRE MÍ",
+    "title": "Ingeniería para Escala, Precisión y Resiliencia",
+    "subtitle": "Combinando disciplina arquitectónica sólida con velocidad de desarrollo.",
+    "bioP1": "Con más de 3 años de experiencia construyendo sistemas empresariales, me especializo en aplicaciones web con Angular, TypeScript, Node.js y AWS.",
+    "bioP2": "En Capgemini, lidero arquitecturas frontend y diseño microservicios serverless escalables para clientes globales de Fortune 500.",
+    "stats": {
+      "years": "3+ Años",
+      "yearsLabel": "Experiencia en Ingeniería",
+      "projects": "10+",
+      "projectsLabel": "Soluciones Empresariales y de IA",
+      "uptime": "99.9%",
+      "uptimeLabel": "Confiabilidad en Cloud",
+      "perf": "40%+",
+      "perfLabel": "Optimización de Carga"
+    },
+    "philosophyTitle": "Pilares de Ingeniería",
+    "pillars": {
+      "p1": {
+        "title": "Arquitectura Limpia",
+        "desc": "Modularidad, separación de responsabilidades e inversión de dependencias para mantenibilidad a largo plazo."
+      },
+      "p2": {
+        "title": "Escalabilidad Cloud-Native",
+        "desc": "Backends serverless orientados a eventos para cargas empresariales exigentes."
+      },
+      "p3": {
+        "title": "Optimización de Rendimiento",
+        "desc": "Detección OnPush, lazy loading y presupuestos estrictos de paquetes."
+      },
+      "p4": {
+        "title": "Velocidad de Desarrollo e IA",
+        "desc": "Uso de flujos de IA generativa, suites de pruebas automatizadas (Jest/Playwright) y CI/CD robusto."
+      }
+    },
+    "educationTitle": "Educación y Formación Académica",
+    "education": {
+      "degree": "Grado en Ingeniería (B.E.)",
+      "college": "Sinhgad College of Engineering, Pune",
+      "duration": "2018 — 2022",
+      "grade": "CGPA: 8.09 / 10.0",
+      "description": "Graduado con una sólida base en Ciencias de la Computación, arquitectura de software, diseño orientado a objetos y sistemas distribuidos."
+    },
+    "certificationsTitle": "Certificaciones Profesionales"
+  },
+  "experience": {
+    "label": "TRAYECTORIA",
+    "title": "Experiencia e Impacto",
+    "subtitle": "Liderando el desarrollo de plataformas empresariales de alto rendimiento.",
+    "present": "Presente",
+    "keyAchievements": "Logros Clave"
+  },
+  "projects": {
+    "label": "PROYECTOS DESTACADOS",
+    "title": "Casos de Estudio Empresariales",
+    "subtitle": "Análisis arquitectónicos de plataformas reales en producción.",
+    "viewCaseStudy": "Ver Caso de Estudio",
+    "backToProjects": "Volver a Proyectos",
+    "problem": "El Desafío",
+    "solution": "La Solución",
+    "architecture": "Puntos Clave de Arquitectura",
+    "responsibilities": "Responsabilidades",
+    "impact": "Impacto en el Negocio",
+    "notFound": "Proyecto no encontrado.",
+    "allProjects": "Ver Todos los Proyectos"
+  },
+  "skills": {
+    "label": "HABILIDADES",
+    "title": "Matriz de Tecnologías",
+    "subtitle": "Lenguajes, frameworks, servicios en la nube y herramientas.",
+    "all": "Todas las Tecnologías"
+  },
+  "contact": {
+    "label": "CONTACTO",
+    "title": "Construyamos algo excepcional",
+    "subtitle": "Disponible para oportunidades de ingeniería de software senior, consultoría y colaboraciones.",
+    "name": "Tu Nombre",
+    "email": "Correo Electrónico",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "successTitle": "Mensaje Enviado con Éxito",
+    "successText": "¡Gracias por contactarme! Me comunicaré contigo pronto.",
+    "sendAnother": "Enviar otro mensaje",
+    "directReach": "Contacto Directo",
+    "copyEmail": "Copiar Correo",
+    "emailCopied": "¡Copiado al portapapeles!"
+  },
+  "footer": {
+    "tagline": "Senior Software Engineer · Aplicaciones Cloud de Alto Rendimiento",
+    "builtWith": "Creado con Angular 21, TypeScript y Signals",
+    "rights": "Todos los derechos reservados."
+  }
+}

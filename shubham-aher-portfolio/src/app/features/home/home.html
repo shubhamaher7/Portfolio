@@ -1,0 +1,288 @@
+<section class="hero" aria-labelledby="hero-title">
+  <!-- Subtle Ambient Background Light & Grid -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__radial-glow"></div>
+    <div class="hero__radial-glow-secondary"></div>
+    <div class="hero__grid-pattern"></div>
+  </div>
+
+  <div class="hero__container">
+    <!-- Top Status / Role Badge -->
+    <div class="hero__badge animate-fade-in-up">
+      <span class="hero__badge-pulse">
+        <span class="hero__badge-dot"></span>
+        <span class="hero__badge-ping"></span>
+      </span>
+      <span class="hero__badge-text">{{ 'hero.badge' | translate }}</span>
+    </div>
+
+    <!-- Main Heading Group -->
+    <div class="hero__heading-group">
+      <p class="hero__greeting animate-fade-in-up animate-delay-1">
+        {{ 'hero.greeting' | translate }} <span class="hero__greeting-name">{{ 'hero.name' | translate }}</span>
+      </p>
+
+      <!-- Dynamic Typewriter Title -->
+      <h1 id="hero-title" class="hero__title animate-fade-in-up animate-delay-2">
+        <span class="hero__title-prefix">{{ 'hero.prefix' | translate }} </span>
+        <span class="hero__typed-text">{{ typedRole() }}</span>
+        <span class="hero__typed-cursor" aria-hidden="true">|</span>
+      </h1>
+    </div>
+
+    <!-- Current Position Callout -->
+    <div class="hero__current-position animate-fade-in-up animate-delay-3">
+      <span class="hero__current-text">{{ 'hero.currentRolePrefix' | translate }}</span>
+      <span class="hero__company-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        {{ 'hero.currentCompany' | translate }}
+      </span>
+    </div>
+
+    <!-- Authentic Bio Paragraph -->
+    <p class="hero__bio animate-fade-in-up animate-delay-4">
+      {{ 'hero.bio' | translate }}
+    </p>
+
+    <!-- Actions / CTAs -->
+    <div class="hero__actions animate-fade-in-up animate-delay-5">
+      <app-button
+        variant="primary"
+        routerLink="/projects"
+        [showArrow]="true"
+        [label]="'hero.ctaWork' | translate"
+      />
+      <app-button
+        variant="secondary"
+        [href]="config.resumePath"
+        [isExternal]="true"
+        download="Shubham-Aher-Resume.pdf"
+        [label]="'hero.ctaResume' | translate"
+      />
+      <app-button
+        variant="ghost"
+        routerLink="/contact"
+        [label]="'hero.ctaContact' | translate"
+      />
+    </div>
+
+    <!-- Career Goal & Vision Callout -->
+    <div class="hero__vision animate-fade-in-up animate-delay-5">
+      <div class="hero__vision-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+      </div>
+      <p class="hero__vision-text" [innerHTML]="'hero.vision' | translate"></p>
+    </div>
+
+    <!-- Interactive Technology Tree & Orbit Visual (Inspired by user's illustration) -->
+    <div class="hero__tree-system animate-fade-in-up animate-delay-5" aria-label="Interactive Technology Tree & Orbit Illustration">
+      <!-- Top Tech Canopy (Tree Leaves) -->
+      <div class="hero__tree-canopy">
+        <!-- Row 1 (Top Arc) -->
+        <div class="hero__canopy-row hero__canopy-row--top">
+          <div class="tech-icon-node tech-icon-node--angular" title="Angular 21">
+            <svg width="22" height="22" viewBox="0 0 250 250" fill="none">
+              <polygon points="125,30 31.9,63.2 46.1,186.3 125,230 203.9,186.3 218.1,63.2" fill="#E23237"/>
+              <polygon points="125,30 125,52.2 125,153.4 125,230 203.9,186.3 218.1,63.2" fill="#B52E31"/>
+              <path d="M125,52.1L66.8,182.6H91.6L103.3,153.4H125V132.8H115.1L125,108.5L125,52.1Z" fill="#FFF"/>
+              <path d="M125,52.1L125,108.5L134.9,132.8H125V153.4H146.7L158.4,182.6H183.2L125,52.1Z" fill="#FFF"/>
+            </svg>
+            <span class="tech-tooltip">Angular 21</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--ts" title="TypeScript">
+            <span class="tech-abbr tech-abbr--ts">TS</span>
+            <span class="tech-tooltip">TypeScript</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--node" title="Node.js">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+            </svg>
+            <span class="tech-tooltip">Node.js</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--aws" title="AWS Serverless">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            </svg>
+            <span class="tech-tooltip">AWS Lambda</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--rxjs" title="RxJS">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8" fill="#ec4899"/>
+            </svg>
+            <span class="tech-tooltip">RxJS</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--js" title="JavaScript">
+            <span class="tech-abbr tech-abbr--js">JS</span>
+            <span class="tech-tooltip">JavaScript ES6+</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--scss" title="SCSS / CSS3">
+            <span class="tech-abbr tech-abbr--scss">CSS</span>
+            <span class="tech-tooltip">SCSS / CSS3</span>
+          </div>
+        </div>
+
+        <!-- Row 2 (Middle Arc) -->
+        <div class="hero__canopy-row hero__canopy-row--mid">
+          <div class="tech-icon-node tech-icon-node--dynamo" title="Amazon DynamoDB">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            <span class="tech-tooltip">DynamoDB</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--graphql" title="GraphQL & REST">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+            </svg>
+            <span class="tech-tooltip">REST & GraphQL</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--ai" title="Generative AI & Kore.ai">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+            <span class="tech-tooltip">Generative AI</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--docker" title="Docker">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <path d="M6 10h2v2H6zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+            </svg>
+            <span class="tech-tooltip">Docker</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--test" title="Jest & Playwright">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span class="tech-tooltip">Jest / Playwright</span>
+          </div>
+
+          <div class="tech-icon-node tech-icon-node--okta" title="Okta & OAuth 2.0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span class="tech-tooltip">Okta / OAuth 2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Tree Branches & Planetary Orbits Layer -->
+      <div class="hero__tree-canvas">
+        <svg class="hero__tree-svg-art" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Core Radial Glow -->
+            <radialGradient id="coreGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.85"/>
+              <stop offset="40%" stop-color="#6366f1" stop-opacity="0.5"/>
+              <stop offset="80%" stop-color="#3b82f6" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+            </radialGradient>
+
+            <linearGradient id="branchStreamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Upward Tree Branch Beams from Center Core to Canopy Nodes -->
+          <g class="tree-branch-lines" stroke="url(#branchStreamGrad)" stroke-width="1.6" opacity="0.65">
+            <!-- Left Branches -->
+            <path d="M 400 300 C 390 220, 220 180, 140 70" />
+            <path d="M 400 300 C 390 220, 280 180, 220 70" />
+            <path d="M 400 300 C 395 210, 340 170, 300 70" />
+
+            <!-- Center Branch -->
+            <path d="M 400 300 C 400 200, 400 150, 400 70" />
+
+            <!-- Right Branches -->
+            <path d="M 400 300 C 405 210, 460 170, 500 70" />
+            <path d="M 400 300 C 410 220, 520 180, 580 70" />
+            <path d="M 400 300 C 410 220, 580 180, 660 70" />
+
+            <!-- Mid Row Branches -->
+            <path d="M 400 300 C 390 250, 260 210, 180 130" stroke-dasharray="4 4" />
+            <path d="M 400 300 C 395 250, 320 200, 270 130" stroke-dasharray="4 4" />
+            <path d="M 400 300 C 398 240, 370 190, 360 130" stroke-dasharray="4 4" />
+            <path d="M 400 300 C 402 240, 430 190, 440 130" stroke-dasharray="4 4" />
+            <path d="M 400 300 C 405 250, 480 200, 530 130" stroke-dasharray="4 4" />
+            <path d="M 400 300 C 410 250, 540 210, 620 130" stroke-dasharray="4 4" />
+          </g>
+
+          <!-- 3D Inclined Planetary Orbit Rings -->
+          <g class="orbit-rings" stroke="#8b5cf6" stroke-width="1.2" fill="none" opacity="0.45">
+            <!-- Outer Ring -->
+            <ellipse cx="400" cy="340" rx="360" ry="110" stroke-dasharray="3 3"/>
+            <!-- Mid Ring -->
+            <ellipse cx="400" cy="330" rx="280" ry="85" />
+            <!-- Inner Ring -->
+            <ellipse cx="400" cy="320" rx="200" ry="60" stroke-dasharray="5 4"/>
+          </g>
+
+          <!-- Ambient Glow Core Behind Center Monogram -->
+          <circle cx="400" cy="310" r="140" fill="url(#coreGlowGrad)" />
+
+          <!-- Orbit Satellite Nodes -->
+          <g class="orbit-satellites">
+            <!-- Satellite 1: LinkedIn -->
+            <g transform="translate(130, 310)">
+              <circle cx="0" cy="0" r="13" fill="#1e1e2e" stroke="#8b5cf6" stroke-width="1.5"/>
+              <text x="0" y="4" font-size="10" font-weight="bold" fill="#60a5fa" text-anchor="middle">in</text>
+            </g>
+
+            <!-- Satellite 2: Git -->
+            <g transform="translate(190, 390)">
+              <circle cx="0" cy="0" r="13" fill="#1e1e2e" stroke="#ec4899" stroke-width="1.5"/>
+              <text x="0" y="4" font-size="10" font-weight="bold" fill="#ec4899" text-anchor="middle">G</text>
+            </g>
+
+            <!-- Satellite 3: Code Brackets -->
+            <g transform="translate(620, 290)">
+              <circle cx="0" cy="0" r="13" fill="#1e1e2e" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="0" y="3" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">&lt;&gt;</text>
+            </g>
+
+            <!-- Satellite 4: JS -->
+            <g transform="translate(680, 360)">
+              <circle cx="0" cy="0" r="13" fill="#1e1e2e" stroke="#eab308" stroke-width="1.5"/>
+              <text x="0" y="4" font-size="9" font-weight="bold" fill="#eab308" text-anchor="middle">JS</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Central Glowing Monogram Sphere -->
+        <div class="hero__center-core">
+          <div class="hero__center-pulse"></div>
+          <div class="hero__center-sphere">
+            <span class="hero__monogram">SA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Down Cue -->
+  <div class="hero__scroll animate-fade-in animate-delay-6" aria-hidden="true">
+    <span class="hero__scroll-text">{{ 'hero.scroll' | translate }}</span>
+    <div class="hero__scroll-mouse">
+      <div class="hero__scroll-wheel"></div>
+    </div>
+  </div>
+</section>

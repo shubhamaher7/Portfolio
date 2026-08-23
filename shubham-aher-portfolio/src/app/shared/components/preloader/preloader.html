@@ -1,0 +1,71 @@
+@if (!isFinished()) {
+  <div
+    class="preloader"
+    [class.preloader--exiting]="isExiting()"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading portfolio"
+  >
+    <!-- Background Ambient Glow Gradients -->
+    <div class="preloader__bg-glow preloader__bg-glow--1"></div>
+    <div class="preloader__bg-glow preloader__bg-glow--2"></div>
+    <div class="preloader__grid-overlay" aria-hidden="true"></div>
+
+    <div class="preloader__content">
+      <!-- Animated Central Cybernetic Rings & Logo -->
+      <div class="preloader__hero-ring">
+        <svg class="preloader__svg-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <!-- Outer Rotating Orbit -->
+          <circle
+            cx="80"
+            cy="80"
+            r="72"
+            class="preloader__orbit-outer"
+          />
+          <!-- Middle Dashed Orbit -->
+          <circle
+            cx="80"
+            cy="80"
+            r="60"
+            class="preloader__orbit-middle"
+          />
+          <!-- Progress Circumference Ring -->
+          <circle
+            cx="80"
+            cy="80"
+            r="48"
+            class="preloader__orbit-progress"
+            [style.strokeDashoffset]="301 - (301 * progress()) / 100"
+          />
+        </svg>
+
+        <!-- Central Monogram Core -->
+        <div class="preloader__core">
+          <span class="preloader__monogram">SA</span>
+          <div class="preloader__core-pulse"></div>
+        </div>
+      </div>
+
+      <!-- Title & Role Label -->
+      <div class="preloader__text-group">
+        <h1 class="preloader__name">SHUBHAM AHER</h1>
+        <p class="preloader__role">ASSOCIATE CONSULTANT · SOFTWARE ENGINEER</p>
+      </div>
+
+      <!-- Loading Bar & Metrics -->
+      <div class="preloader__bar-container">
+        <div class="preloader__bar-track">
+          <div
+            class="preloader__bar-fill"
+            [style.width.%]="progress()"
+          ></div>
+        </div>
+
+        <div class="preloader__bar-info">
+          <span class="preloader__status">{{ statusText() }}</span>
+          <span class="preloader__percentage">{{ progress() }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+}

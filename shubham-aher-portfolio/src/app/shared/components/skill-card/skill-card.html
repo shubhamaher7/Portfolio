@@ -1,0 +1,196 @@
+<div class="skill-card">
+  <div class="skill-card__header">
+    <div class="skill-card__icon" [attr.data-icon]="skill().icon">
+      @switch (skill().icon) {
+        @case ('angular') {
+          <svg width="28" height="28" viewBox="0 0 250 250" fill="none">
+            <polygon points="125,30 125,30 125,30 31.9,63.2 46.1,186.3 125,230 125,230 125,230 203.9,186.3 218.1,63.2" fill="#E23237"/>
+            <polygon points="125,30 125,52.2 125,52.1 125,153.4 125,153.4 125,230 203.9,186.3 218.1,63.2" fill="#B52E31"/>
+            <path d="M125,52.1L66.8,182.6H91.6L103.3,153.4H125V132.8H115.1L125,108.5L125,52.1Z" fill="#FFFFFF"/>
+            <path d="M125,52.1L125,108.5L134.9,132.8H125V153.4H146.7L158.4,182.6H183.2L125,52.1Z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('typescript') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#3178C6"/>
+            <path d="M60.1 76.5h-11v36.5H35.7V76.5h-11V64.2h35.4v12.3zm31.3 3.6c-4.3-2.6-7.5-5.2-7.5-8.8 0-3.3 2.8-5.3 7-5.3 4.5 0 8.3 2.2 11.2 5.1l7.3-8.8c-4.8-4.5-11.2-7.3-18.7-7.3-11.8 0-19.8 7.3-19.8 17.5 0 9.7 7.2 14.5 15.3 19.3 5.3 3.1 8 5.6 8 9.5 0 4-3.5 6.1-8.5 6.1-6.1 0-11.3-3.3-14.7-7.8l-8 8.8c5.6 6.8 13.7 10.6 22.8 10.6 13.5 0 21.6-7.7 21.6-18.7 0-9.8-7.5-15.1-16-20.2z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('javascript') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#F7DF1E"/>
+            <path d="M67.3 100.4c2.8 4.7 6.5 8.2 13.3 8.2 5.6 0 9.2-2.8 9.2-6.6 0-4.6-3.7-6.2-9.9-8.9l-3.4-1.5c-9.8-4.2-16.3-9.5-16.3-20.8 0-10.3 8-18.2 20.6-18.2 8.9 0 15.3 3.1 19.8 11.2l-9.5 6.1c-2.2-3.9-4.5-5.5-8.9-5.5-4.1 0-6.9 2.6-6.9 5.8 0 4 2.5 5.7 8.3 8.2l3.4 1.5c11.5 4.9 18.2 10.1 18.2 21.7 0 12.4-9.8 19.5-22.7 19.5-12.7 0-20.7-6.1-24.3-14.5l9.5-6.2zm-40.4 1.1c2 3.5 3.8 6.4 8.2 6.4 4.3 0 7-1.7 7-8.3V53.6h13.2v46.1c0 13.6-7.9 19.8-19.6 19.8-10.6 0-16.8-5.5-19.8-12.2l11-5.8z" fill="#000000"/>
+          </svg>
+        }
+        @case ('rxjs') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#D81B60"/>
+            <path d="M64 20c-15.5 0-28 12.5-28 28 0 8.5 3.8 16.1 9.8 21.2L28 87.4l12.6 12.6 18.2-17.8c1.7.5 3.4.8 5.2.8 15.5 0 28-12.5 28-28s-12.5-28-28-28zm0 44c-8.8 0-16-7.2-16-16s7.2-16 16-16 16 7.2 16 16-7.2 16-16 16z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('sass') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#CD6799"/>
+            <path d="M64 24C41.9 24 24 41.9 24 64s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40zm17.5 48.5c-4.2 8.4-12.7 13.5-22.1 13.5-13.8 0-25-11.2-25-25s11.2-25 25-25c7.8 0 15 3.6 19.7 9.8l-7.2 5.5c-3.1-4.1-7.8-6.5-12.5-6.5-8.8 0-16 7.2-16 16s7.2 16 16 16c5.8 0 11-3.1 13.8-8.1l8.3 3.8z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('highcharts') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+            <polyline points="4 8 10 3 16 7 22 2" stroke="#3b82f6" stroke-width="2"/>
+          </svg>
+        }
+        @case ('nodejs') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <polygon points="64,12 112,39.7 112,95.1 64,122.8 16,95.1 16,39.7" fill="#5FA04E"/>
+            <path d="M64 35l28 16v32L64 99 36 83V51l28-16z" fill="#333333"/>
+            <path d="M64 45v38l18-10.4V55.4L64 45z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('express') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#222"/>
+            <path d="M6 16l4-8 4 8" stroke="#3b82f6"/>
+            <line x1="7" y1="13" x2="13" y2="13" stroke="#3b82f6"/>
+            <circle cx="17" cy="12" r="2" fill="#38bdf8"/>
+          </svg>
+        }
+        @case ('rest') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <line x1="6" y1="12" x2="6.01" y2="12"/>
+            <line x1="10" y1="12" x2="14" y2="12"/>
+            <line x1="18" y1="12" x2="18.01" y2="12"/>
+          </svg>
+        }
+        @case ('lambda') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#FF9900"/>
+            <path d="M38 96L58 40h12l20 56H77L64 58 51 96H38z" fill="#232F3E"/>
+          </svg>
+        }
+        @case ('aws') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#232F3E"/>
+            <path d="M34 76c16 12 44 12 60 0M88 71l6 6-8 2" stroke="#FF9900" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 44l-8 24h6l2-6h8l2 6h6l-8-24h-8zm2 6h4l2 8h-8l2-8z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('dynamodb') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            <polygon points="12 8 9 13 13 13 11 18 15 12 11 12 12 8" fill="#60a5fa" stroke="none"/>
+          </svg>
+        }
+        @case ('cloudwatch') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        }
+        @case ('okta') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#007DC1"/>
+            <circle cx="64" cy="64" r="28" stroke="#FFFFFF" stroke-width="12" fill="none"/>
+          </svg>
+        }
+        @case ('oauth') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="2"/>
+            <line x1="12" y1="13" x2="12" y2="16"/>
+          </svg>
+        }
+        @case ('jwt') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="16" r="1" fill="#ec4899"/>
+          </svg>
+        }
+        @case ('jest') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#99425B"/>
+            <path d="M64 32c-17.7 0-32 14.3-32 32 0 12.8 7.5 23.8 18.3 28.9l-2.3 8.1 8.6-2.5C59.5 99.5 61.7 100 64 100c17.7 0 32-14.3 32-32s-14.3-32-32-32z" fill="#FFFFFF"/>
+            <circle cx="52" cy="60" r="4" fill="#99425B"/>
+            <circle cx="76" cy="60" r="4" fill="#99425B"/>
+          </svg>
+        }
+        @case ('playwright') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8" fill="#22c55e"/>
+          </svg>
+        }
+        @case ('postman') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#FF6C37"/>
+            <circle cx="64" cy="50" r="16" fill="#FFFFFF"/>
+            <path d="M40 90c0-13.3 10.7-24 24-24s24 10.7 24 24" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        }
+        @case ('git') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#F05032"/>
+            <path d="M89.4 60.6L67.4 38.6c-2.3-2.3-6.1-2.3-8.5 0L54 43.5l10.8 10.8c2.5-.8 5.4 0 7.3 1.9 1.9 1.9 2.7 4.8 1.9 7.3l10.4 10.4c2.5-.8 5.4 0 7.3 1.9 2.8 2.8 2.8 7.3 0 10.1s-7.3 2.8-10.1 0c-2.1-2.1-2.8-5.3-1.8-8l-9.8-9.8v22.5c.7.4 1.4.9 1.9 1.4 2.8 2.8 2.8 7.3 0 10.1s-7.3 2.8-10.1 0-2.8-7.3 0-10.1c.9-.9 2-1.5 3.2-1.8V67.8c-1.2-.3-2.3-.9-3.2-1.8-2.1-2.1-2.8-5.3-1.8-8L48.8 48.7 38.6 58.9c-2.3 2.3-2.3 6.1 0 8.5l22 22c2.3 2.3 6.1 2.3 8.5 0l20.3-20.3c2.4-2.3 2.4-6.2 0-8.5z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('githubactions') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        }
+        @case ('docker') {
+          <svg width="28" height="28" viewBox="0 0 128 128" fill="none">
+            <rect width="128" height="128" rx="16" fill="#2496ED"/>
+            <path d="M108 68c-1.5-10-8.5-16.5-19-17-1.5 0-3 .2-4.5.5-3.5-9-12-15-22-15-1.5 0-3 .2-4.5.5V36h12v10h10V36h-10V26H70v10H60V26H50v10H40V26H30v10h-8v10h8v10h8V46h10v10h10V46h10v10h10V46h8.5c6.5 0 12 4.5 13.5 10.5-8.5.5-16.5 4-22 10-6-4.5-13.5-7-21.5-7-14.5 0-27 8.5-32.5 21C27 94 38 100 50 100c25 0 47-15 54-32h4z" fill="#FFFFFF"/>
+          </svg>
+        }
+        @case ('ai') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <line x1="9" y1="1" x2="9" y2="4"/>
+            <line x1="15" y1="1" x2="15" y2="4"/>
+            <line x1="9" y1="20" x2="9" y2="23"/>
+            <line x1="15" y1="20" x2="15" y2="23"/>
+            <line x1="20" y1="9" x2="23" y2="9"/>
+            <line x1="20" y1="14" x2="23" y2="14"/>
+            <line x1="1" y1="9" x2="4" y2="9"/>
+            <line x1="1" y1="14" x2="4" y2="14"/>
+          </svg>
+        }
+        @case ('openai') {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        }
+        @default {
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        }
+      }
+    </div>
+
+    <div class="skill-card__meta">
+      <h4 class="skill-card__name">{{ skill().name }}</h4>
+      @if (skill().level) {
+        <span class="skill-card__level" [class.expert]="skill().level === 'Expert'">
+          {{ skill().level }}
+        </span>
+      }
+    </div>
+  </div>
+
+  @if (skill().description) {
+    <p class="skill-card__desc">{{ skill().description }}</p>
+  }
+</div>

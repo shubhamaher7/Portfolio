@@ -1,0 +1,110 @@
+@if (project(); as proj) {
+  <section class="project-detail section" [attr.aria-labelledby]="'project-' + proj.slug">
+    <div class="container container-narrow">
+      <!-- Back Link -->
+      <a class="project-detail__back" routerLink="/projects" appReveal>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        {{ 'projects.backToProjects' | translate }}
+      </a>
+
+      <!-- Header -->
+      <header class="project-detail__header" appReveal [revealDelay]="100">
+        <div class="project-detail__meta">
+          <span class="project-detail__badge">Enterprise Architecture</span>
+          <span class="project-detail__role">{{ proj.role }}</span>
+          <span class="project-detail__dot">·</span>
+          <span class="project-detail__timeline">{{ proj.timeline }}</span>
+        </div>
+        <h1 [id]="'project-' + proj.slug" class="project-detail__title">{{ proj.name }}</h1>
+        <div class="project-detail__tech-stack">
+          @for (tech of proj.technologies; track tech) {
+            <app-tech-badge [label]="tech" [small]="true" />
+          }
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <div class="project-detail__section" appReveal [revealDelay]="200">
+        <h2 class="project-detail__section-title">Overview</h2>
+        <p class="project-detail__text">{{ proj.overview }}</p>
+      </div>
+
+      <!-- Problem / Challenge -->
+      <div class="project-detail__section project-detail__challenge-box" appReveal [revealDelay]="250">
+        <h2 class="project-detail__section-title">{{ 'projects.problem' | translate }}</h2>
+        <p class="project-detail__text">{{ proj.problem }}</p>
+      </div>
+
+      <!-- Solution -->
+      <div class="project-detail__section project-detail__solution-box" appReveal [revealDelay]="300">
+        <h2 class="project-detail__section-title">{{ 'projects.solution' | translate }}</h2>
+        <p class="project-detail__text">{{ proj.solution }}</p>
+      </div>
+
+      <!-- Architecture Highlights -->
+      @if (proj.architectureHighlights.length) {
+        <div class="project-detail__section" appReveal [revealDelay]="350">
+          <h2 class="project-detail__section-title">{{ 'projects.architecture' | translate }}</h2>
+          <div class="project-detail__arch-grid">
+            @for (highlight of proj.architectureHighlights; track highlight; let i = $index) {
+              <div class="project-detail__arch-card">
+                <span class="project-detail__arch-number">0{{ i + 1 }}</span>
+                <p class="project-detail__arch-text">{{ highlight }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Responsibilities -->
+      <div class="project-detail__section" appReveal [revealDelay]="400">
+        <h2 class="project-detail__section-title">{{ 'projects.responsibilities' | translate }}</h2>
+        <ul class="project-detail__list">
+          @for (item of proj.responsibilities; track item) {
+            <li class="project-detail__list-item">{{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <!-- Business & Technical Impact -->
+      @if (proj.impact && proj.impact.length) {
+        <div class="project-detail__section project-detail__impact" appReveal [revealDelay]="500">
+          <h2 class="project-detail__section-title">{{ 'projects.impact' | translate }}</h2>
+          <div class="project-detail__impact-cards">
+            @for (item of proj.impact; track item) {
+              <div class="project-detail__impact-card">
+                <span class="project-detail__impact-icon">📈</span>
+                <p class="project-detail__impact-text">{{ item }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Action Navigation -->
+      <div class="project-detail__links" appReveal [revealDelay]="550">
+        <app-button
+          variant="secondary"
+          routerLink="/projects"
+          label="← Back to Projects"
+        />
+        <app-button
+          variant="primary"
+          routerLink="/contact"
+          [showArrow]="true"
+          label="Discuss Similar Architecture"
+        />
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="project-detail section">
+    <div class="container container-narrow" style="text-align: center; padding: 80px 24px;">
+      <h1>{{ 'projects.notFound' | translate }}</h1>
+      <p style="color: var(--text-secondary); margin: var(--space-6) 0;">The case study you are looking for does not exist.</p>
+      <app-button variant="primary" routerLink="/projects" [showArrow]="true" [label]="'projects.allProjects' | translate" />
+    </div>
+  </section>
+}

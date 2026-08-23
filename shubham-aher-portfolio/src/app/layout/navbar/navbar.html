@@ -1,0 +1,231 @@
+<header class="navbar" [class.scrolled]="scrollService.isScrolled()" role="banner">
+  <nav class="navbar__inner" aria-label="Main navigation">
+    <!-- Logo / Name -->
+    <a class="navbar__logo" routerLink="/" (click)="closeMobileMenu()" aria-label="Shubham Aher - Home">
+      <span class="navbar__logo-badge">SA</span>
+      <div class="navbar__logo-group">
+        <span class="navbar__logo-text">{{ config.name }}</span>
+        <span class="navbar__logo-sub">{{ config.title }}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="navbar__links hidden-mobile" role="menubar">
+      <li role="none">
+        <a class="navbar__link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" role="menuitem">
+          {{ 'nav.home' | translate }}
+        </a>
+      </li>
+      <li role="none">
+        <a class="navbar__link" routerLink="/about" routerLinkActive="active" role="menuitem">
+          {{ 'nav.about' | translate }}
+        </a>
+      </li>
+      <li role="none">
+        <a class="navbar__link" routerLink="/experience" routerLinkActive="active" role="menuitem">
+          {{ 'nav.experience' | translate }}
+        </a>
+      </li>
+      <li role="none">
+        <a class="navbar__link" routerLink="/projects" routerLinkActive="active" role="menuitem">
+          {{ 'nav.projects' | translate }}
+        </a>
+      </li>
+      <li role="none">
+        <a class="navbar__link" routerLink="/skills" routerLinkActive="active" role="menuitem">
+          {{ 'nav.skills' | translate }}
+        </a>
+      </li>
+      <li role="none">
+        <a class="navbar__link" routerLink="/contact" routerLinkActive="active" role="menuitem">
+          {{ 'nav.contact' | translate }}
+        </a>
+      </li>
+    </ul>
+
+    <!-- Desktop Actions -->
+    <div class="navbar__actions hidden-mobile">
+      <!-- Compact Language Dropdown (Displays only language code: EN, HI, DE, ES) -->
+      <div class="navbar__lang-dropdown">
+        <button
+          type="button"
+          class="navbar__lang-trigger"
+          (click)="toggleLangDropdown($event)"
+          [attr.aria-expanded]="langDropdownOpen()"
+          aria-haspopup="listbox"
+          aria-label="Select language"
+        >
+          <span class="navbar__lang-code">{{ currentLanguageOption().code.toUpperCase() }}</span>
+          <svg
+            class="navbar__lang-chevron"
+            [class.open]="langDropdownOpen()"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        @if (langDropdownOpen()) {
+          <div class="navbar__lang-menu" role="listbox" aria-label="Languages">
+            @for (lang of i18n.languages; track lang.code) {
+              <button
+                type="button"
+                class="navbar__lang-menu-item"
+                [class.selected]="i18n.lang() === lang.code"
+                (click)="selectLanguage(lang.code)"
+                role="option"
+                [attr.aria-selected]="i18n.lang() === lang.code"
+              >
+                <span class="item-name">{{ lang.label }}</span>
+                <span class="item-code">{{ lang.code.toUpperCase() }}</span>
+                @if (i18n.lang() === lang.code) {
+                  <span class="item-check" aria-hidden="true">✓</span>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Theme Toggle -->
+      <button
+        class="navbar__theme-toggle"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.resolvedTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        @if (themeService.resolvedTheme() === 'dark') {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Resume CTA -->
+      <a class="navbar__resume" [href]="config.resumePath" target="_blank" rel="noopener noreferrer" download>
+        {{ 'nav.resume' | translate }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      class="navbar__hamburger hidden-desktop"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen()"></span>
+      <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen()"></span>
+      <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen()"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div
+    id="mobile-menu"
+    class="navbar__mobile-menu hidden-desktop"
+    [class.open]="mobileMenuOpen()"
+    role="dialog"
+    [attr.aria-hidden]="!mobileMenuOpen()"
+    aria-label="Navigation menu"
+  >
+    <nav class="navbar__mobile-nav" aria-label="Mobile navigation">
+      <ul class="navbar__mobile-links" role="menu">
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.home' | translate }}
+          </a>
+        </li>
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.about' | translate }}
+          </a>
+        </li>
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/experience" routerLinkActive="active" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.experience' | translate }}
+          </a>
+        </li>
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/projects" routerLinkActive="active" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.projects' | translate }}
+          </a>
+        </li>
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/skills" routerLinkActive="active" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.skills' | translate }}
+          </a>
+        </li>
+        <li role="none">
+          <a class="navbar__mobile-link" routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()" role="menuitem">
+            {{ 'nav.contact' | translate }}
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Language Selection (Clean text buttons) -->
+      <div class="navbar__mobile-languages">
+        @for (lang of i18n.languages; track lang.code) {
+          <button
+            type="button"
+            class="navbar__mobile-lang-btn"
+            [class.active]="i18n.lang() === lang.code"
+            (click)="selectLanguage(lang.code)"
+          >
+            <span>{{ lang.label }}</span>
+            <span class="mobile-lang-code">({{ lang.code.toUpperCase() }})</span>
+          </button>
+        }
+      </div>
+
+      <div class="navbar__mobile-actions">
+        <button
+          class="navbar__mobile-theme"
+          (click)="themeService.toggle()"
+          [attr.aria-label]="themeService.resolvedTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        >
+          @if (themeService.resolvedTheme() === 'dark') {
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            Light Mode
+          } @else {
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            Dark Mode
+          }
+        </button>
+
+        <a class="navbar__mobile-resume" [href]="config.resumePath" target="_blank" rel="noopener noreferrer" download (click)="closeMobileMenu()">
+          {{ 'nav.resume' | translate }} (PDF)
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

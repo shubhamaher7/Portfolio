@@ -1,0 +1,61 @@
+<section class="projects section" aria-labelledby="projects-title">
+  <div class="container">
+    <app-section-heading
+      appReveal
+      [label]="'projects.label' | translate"
+      [heading]="'projects.title' | translate"
+      [subtext]="'projects.subtitle' | translate"
+    />
+
+    <div class="projects__list">
+      @for (project of projects; track project.id; let i = $index) {
+        <article class="project-card" appReveal [revealDelay]="i * 120">
+          <div class="project-card__content">
+            <div class="project-card__top">
+              <div class="project-card__tags">
+                <span class="project-card__badge">Enterprise Case Study</span>
+                <span class="project-card__timeline">{{ project.timeline }}</span>
+              </div>
+              <span class="project-card__role">{{ project.role }}</span>
+            </div>
+
+            <h3 class="project-card__title">
+              <a [routerLink]="['/projects', project.slug]" class="project-card__link">
+                {{ project.name }}
+              </a>
+            </h3>
+
+            <p class="project-card__description">{{ project.shortDescription }}</p>
+
+            <!-- Architecture Quick Summary Highlights -->
+            <div class="project-card__arch-highlights">
+              @for (arch of project.architectureHighlights; track arch) {
+                <div class="project-card__arch-item">
+                  <span class="project-card__arch-dot" aria-hidden="true">✓</span>
+                  <span>{{ arch }}</span>
+                </div>
+              }
+            </div>
+
+            <!-- Tech Badges -->
+            <div class="project-card__techs">
+              @for (tech of project.technologies; track tech) {
+                <app-tech-badge [label]="tech" [small]="true" />
+              }
+            </div>
+
+            <!-- Footer Action -->
+            <div class="project-card__footer">
+              <app-button
+                variant="primary"
+                [routerLink]="['/projects', project.slug]"
+                [showArrow]="true"
+                [label]="'projects.viewCaseStudy' | translate"
+              />
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

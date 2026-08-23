@@ -1,0 +1,259 @@
+@use '../../../../styles/mixins' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: #090d16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &--exiting {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+
+  // --- Background Ambient Glows ---
+  &__bg-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.22;
+    pointer-events: none;
+    animation: floatGlow 6s ease-in-out infinite alternate;
+
+    &--1 {
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(circle, #3b82f6 0%, rgba(59, 130, 246, 0) 70%);
+    }
+
+    &--2 {
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, #8b5cf6 0%, rgba(139, 92, 246, 0) 70%);
+      animation-delay: -3s;
+    }
+  }
+
+  &__grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  // --- Content Box ---
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 var(--space-6);
+  }
+
+  // --- Cybernetic Orbit Ring ---
+  &__hero-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__svg-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  &__orbit-outer {
+    fill: none;
+    stroke: rgba(59, 130, 246, 0.25);
+    stroke-width: 1.5;
+    stroke-dasharray: 10 14;
+    animation: rotateRing 14s linear infinite;
+    transform-origin: center;
+  }
+
+  &__orbit-middle {
+    fill: none;
+    stroke: rgba(139, 92, 246, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 8;
+    animation: rotateRingRev 9s linear infinite;
+    transform-origin: center;
+  }
+
+  &__orbit-progress {
+    fill: none;
+    stroke: url(#progressGradient);
+    stroke: #3b82f6;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 301;
+    transition: stroke-dashoffset 0.08s ease-out;
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+  }
+
+  // --- Central Monogram Core ---
+  &__core {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.35), inset 0 0 15px rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__monogram {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(59, 130, 246, 0.8);
+  }
+
+  &__core-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    animation: corePulse 2s ease-out infinite;
+  }
+
+  // --- Text Group ---
+  &__text-group {
+    margin-bottom: var(--space-6);
+  }
+
+  &__name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__role {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+
+  // --- Bar Container ---
+  &__bar-container {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  &__bar-track {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--space-2);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  &__bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+    border-radius: var(--radius-full);
+    transition: width 0.08s ease-out;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+  }
+
+  &__bar-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  &__status {
+    color: #64748b;
+    font-family: var(--font-mono, monospace);
+  }
+
+  &__percentage {
+    color: #38bdf8;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+  }
+}
+
+// --- Keyframes ---
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateRingRev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes corePulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(30px, 20px) scale(1.1);
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "about": "Über mich",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "skills": "Kompetenzen",
+    "contact": "Kontakt",
+    "resume": "Lebenslauf",
+    "status": "Verfügbar für Senior-Positionen"
+  },
+  "hero": {
+    "badge": "Verfügbar für Projekte",
+    "greeting": "Hallo, ich bin",
+    "name": "Shubham Aher",
+    "prefix": "Ich bin",
+    "roles": [
+      "Software Engineer",
+      "Frontend-Entwickler",
+      "Backend-Entwickler",
+      "Cloud & Full-Stack Engineer"
+    ],
+    "currentRolePrefix": "Derzeit arbeite ich als Software Engineer bei",
+    "currentCompany": "Capgemini",
+    "bio": "Ein autodidaktischer Software Engineer mit über 3 Jahren Branchenerfahrung. Ich entwickle digitale Produkte, die Benutzerbedürfnisse und Geschäftsziele perfekt in Einklang bringen.",
+    "vision": "Ich möchte mich derzeit einem <span class=\"hero__highlight-term\">funktionsübergreifenden Team</span> anschließen, das das Leben von Menschen durch skalierbare, hochperformante Software-Entwicklung verbessert.",
+    "ctaWork": "Projekte ansehen",
+    "ctaResume": "Lebenslauf herunterladen",
+    "ctaContact": "Kontakt aufnehmen",
+    "scroll": "Nach unten scrollen"
+  },
+  "about": {
+    "label": "ÜBER MICH",
+    "title": "Engineering für Skalierbarkeit, Präzision & Ausfallsicherheit",
+    "subtitle": "Kombination aus architektonischer Disziplin und hoher Produktgeschwindigkeit.",
+    "bioP1": "Mit mehr als 3 Jahren Erfahrung in unternehmenskritischen Systemen entwickle ich hochperformante Webanwendungen mit Angular, TypeScript, Node.js und AWS.",
+    "bioP2": "Bei Capgemini leite ich Frontend-Architekturen und entwickle skalierbare Serverless-Lösungen für Fortune-500-Kunden.",
+    "stats": {
+      "years": "3+ Jahre",
+      "yearsLabel": "Engineering-Erfahrung",
+      "projects": "10+",
+      "projectsLabel": "Enterprise- & KI-Lösungen",
+      "uptime": "99.9%",
+      "uptimeLabel": "Cloud-Zuverlässigkeit & SLA",
+      "perf": "40%+",
+      "perfLabel": "Ladezeit-Optimierung"
+    },
+    "philosophyTitle": "Ingenieur-Prinzipien",
+    "pillars": {
+      "p1": {
+        "title": "Clean Architecture",
+        "desc": "Modulare Strukturierung und strikte Trennung von Zuständigkeiten für langfristige Wartbarkeit."
+      },
+      "p2": {
+        "title": "Cloud-Native Skalierung",
+        "desc": "Ereignisgesteuerte Serverless-Backends für anspruchsvolle Enterprise-Workloads."
+      },
+      "p3": {
+        "title": "Performance-Optimierung",
+        "desc": "OnPush Change Detection, Lazy Loading und minimale Bundle-Größen."
+      },
+      "p4": {
+        "title": "Entwickler-Geschwindigkeit & KI",
+        "desc": "Nutzung von Generative AI Workflows, automatisierten Test-Suiten (Jest/Playwright) und robuster CI/CD."
+      }
+    },
+    "educationTitle": "Ausbildung & Akademischer Hintergrund",
+    "education": {
+      "degree": "Bachelor of Engineering (B.E.)",
+      "college": "Sinhgad College of Engineering, Pune",
+      "duration": "2018 — 2022",
+      "grade": "CGPA: 8.09 / 10.0",
+      "description": "Erfolgreicher Abschluss mit starkem Fundament in Informatik, Software-Architektur, objektorientiertem Design und verteilten Systemen."
+    },
+    "certificationsTitle": "Professionelle Zertifikate"
+  },
+  "experience": {
+    "label": "BERUFSWEG",
+    "title": "Karriere & Engineering-Einfluss",
+    "subtitle": "Entwicklung hochverfügbarer Produktionssysteme.",
+    "present": "Heute",
+    "keyAchievements": "Wichtigste Erfolge"
+  },
+  "projects": {
+    "label": "PROJEKTE",
+    "title": "Enterprise Fallstudien",
+    "subtitle": "Detaillierte Einblicke in produktive Plattformen.",
+    "viewCaseStudy": "Fallstudie ansehen",
+    "backToProjects": "Zurück zu Projekten",
+    "problem": "Die Herausforderung",
+    "solution": "Die Lösung",
+    "architecture": "Architektur-Highlights",
+    "responsibilities": "Hauptaufgaben",
+    "impact": "Ergebnisse & Wirkung",
+    "notFound": "Projekt nicht gefunden.",
+    "allProjects": "Alle Fallstudien ansehen"
+  },
+  "skills": {
+    "label": "KOMPETENZEN",
+    "title": "Technologie-Matrix",
+    "subtitle": "Moderne Programmiersprachen, Frameworks, Cloud-Dienste und Tools.",
+    "all": "Alle Technologien"
+  },
+  "contact": {
+    "label": "KONTAKT",
+    "title": "Lassen Sie uns etwas Großartiges bauen",
+    "subtitle": "Offen für Senior Software Engineering Positionen, Architekturberatung und Kooperationen.",
+    "name": "Ihr Name",
+    "email": "E-Mail-Adresse",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet...",
+    "successTitle": "Nachricht erfolgreich gesendet",
+    "successText": "Vielen Dank für Ihre Nachricht! Ich werde mich zeitnah bei Ihnen melden.",
+    "sendAnother": "Weitere Nachricht senden",
+    "directReach": "Direkt kontaktieren",
+    "copyEmail": "E-Mail kopieren",
+    "emailCopied": "In Zwischenablage kopiert!"
+  },
+  "footer": {
+    "tagline": "Senior Software Engineer · Leistungsstarke Cloud-Lösungen",
+    "builtWith": "Entwickelt mit Angular 21, TypeScript & Signals",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

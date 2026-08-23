@@ -1,0 +1,263 @@
+@use '../../../styles/mixins' as *;
+
+.contact {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-20);
+
+  // --- Quick Reach Bar ---
+  &__quick-reach {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-10);
+  }
+
+  &__email-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 10px 20px;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &__email-address {
+    font-size: 0.95rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+
+  &__copy-btn {
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+
+    @include hover {
+      background-color: var(--color-accent-subtle);
+    }
+  }
+
+  // --- Form Content ---
+  &__content {
+    max-width: 680px;
+    margin: 0 auto var(--space-16);
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8) var(--space-10);
+    box-shadow: var(--shadow-sm);
+
+    @include respond-below('md') {
+      padding: var(--space-6);
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+
+    @include respond-below('sm') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__label {
+    font-size: 0.86rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+
+  &__input {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color var(--transition-fast),
+                box-shadow var(--transition-fast);
+
+    &::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    &:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-muted);
+    }
+
+    &.error {
+      border-color: #ef4444;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+      }
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 130px;
+    font-family: var(--font-family);
+  }
+
+  &__error {
+    font-size: 0.78rem;
+    color: #ef4444;
+  }
+
+  &__submit {
+    margin-top: var(--space-2);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  &__mailto-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 18px;
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    @include transition(background-color, border-color, color, transform);
+
+    @include hover {
+      background-color: var(--surface-tertiary);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+  }
+
+  // --- Success State ---
+  &__success {
+    text-align: center;
+    padding: var(--space-8) var(--space-4);
+
+    &-icon {
+      @include flex-center;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto var(--space-5);
+      border-radius: var(--radius-full);
+      background-color: var(--color-accent-subtle);
+      color: var(--color-accent);
+    }
+
+    &-title {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    &-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-6);
+    }
+
+    &-btn {
+      font-size: 0.9rem;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-accent);
+      background: transparent;
+      border: 1px solid var(--color-accent);
+      padding: 10px 24px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      @include transition(background-color, color);
+
+      @include hover {
+        background-color: var(--color-accent);
+        color: #fff;
+      }
+    }
+  }
+
+  // --- Social Connect Cards ---
+  &__social {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+
+    &-heading {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-4);
+    }
+
+    &-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+
+      @include respond-below('sm') {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-5) var(--space-6);
+      background-color: var(--surface-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+
+      @include hover {
+        border-color: var(--color-accent);
+        transform: translateY(-2px);
+        color: var(--color-accent);
+      }
+    }
+
+    &-label {
+      font-size: 0.95rem;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    &-arrow {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "resume": "Resume",
+    "status": "Available for Senior Roles"
+  },
+  "hero": {
+    "badge": "Available for Opportunities",
+    "greeting": "Hi, I'm",
+    "name": "Shubham Aher",
+    "prefix": "I'm a",
+    "roles": [
+      "Software Engineer",
+      "Frontend Developer",
+      "Backend Developer",
+      "Cloud & Full-Stack Engineer"
+    ],
+    "currentRolePrefix": "Currently, I'm a Software Engineer at",
+    "currentCompany": "Capgemini",
+    "bio": "A self-taught software engineer, functioning in the industry for 3+ years now. I make meaningful and delightful digital products that create an equilibrium between user needs and business goals.",
+    "vision": "I'm currently looking to join a <span class=\"hero__highlight-term\">cross-functional team</span> that values improving people's lives through scalable, high-performance software engineering.",
+    "ctaWork": "Explore Selected Work",
+    "ctaResume": "Download Resume",
+    "ctaContact": "Get in Touch",
+    "scroll": "Scroll to explore"
+  },
+  "about": {
+    "label": "ABOUT ME",
+    "title": "Engineering for Scale, Precision & Resilience",
+    "subtitle": "Combining strong architectural discipline with modern product velocity.",
+    "bioP1": "With over 3+ years of experience building mission-critical enterprise systems, I specialize in crafting robust, high-performance web applications using Angular, TypeScript, Node.js, and AWS.",
+    "bioP2": "At Capgemini, I architect frontend frameworks, design resilient serverless microservices, and streamline enterprise workflows for Fortune 500 clients. My focus is writing clean, maintainable code with strict type safety, predictable state management, and sub-second performance.",
+    "stats": {
+      "years": "3+ Years",
+      "yearsLabel": "Production Engineering Experience",
+      "projects": "10+",
+      "projectsLabel": "Enterprise & AI Solutions Delivered",
+      "uptime": "99.9%",
+      "uptimeLabel": "Cloud Reliability & SLA Target",
+      "perf": "40%+",
+      "perfLabel": "Average Application Load-Time Optimization"
+    },
+    "philosophyTitle": "Core Engineering Pillars",
+    "pillars": {
+      "p1": {
+        "title": "Clean Architecture",
+        "desc": "Feature-first modularity, strict separation of concerns, and dependency inversion for long-term maintainability."
+      },
+      "p2": {
+        "title": "Scalability & Cloud Native",
+        "desc": "Event-driven serverless backends and microservices built to seamlessly handle peak enterprise loads."
+      },
+      "p3": {
+        "title": "Performance Optimization",
+        "desc": "OnPush change detection, lazy code-splitting, tree-shaking, and efficient bundle budgets for instantaneous page loads."
+      },
+      "p4": {
+        "title": "Developer Velocity & AI",
+        "desc": "Leveraging generative AI workflows, automated test suites (Jest/Playwright), and robust CI/CD to ship reliably."
+      }
+    },
+    "educationTitle": "Education & Academic Background",
+    "education": {
+      "degree": "Bachelor of Engineering (B.E.)",
+      "college": "Sinhgad College of Engineering, Pune",
+      "duration": "2018 — 2022",
+      "grade": "CGPA: 8.09 / 10.0",
+      "description": "Graduated with a strong foundation in Computer Science, software architecture, object-oriented design, database management, and distributed systems."
+    },
+    "certificationsTitle": "Professional Certifications"
+  },
+  "experience": {
+    "label": "EXPERIENCE",
+    "title": "Career & Engineering Impact",
+    "subtitle": "Leading development and delivering high-value production systems.",
+    "present": "Present",
+    "keyAchievements": "Key Impact & Achievements"
+  },
+  "projects": {
+    "label": "FEATURED WORK",
+    "title": "Enterprise Case Studies",
+    "subtitle": "Architectural breakdowns of real-world production platforms.",
+    "viewCaseStudy": "View Case Study",
+    "backToProjects": "Back to Projects",
+    "problem": "The Challenge",
+    "solution": "The Solution",
+    "architecture": "System Architecture Highlights",
+    "responsibilities": "Core Responsibilities",
+    "impact": "Business & Technical Impact",
+    "notFound": "Case study not found.",
+    "allProjects": "View All Case Studies"
+  },
+  "skills": {
+    "label": "EXPERTISE",
+    "title": "Technology Matrix",
+    "subtitle": "Modern languages, frameworks, cloud services, and tools.",
+    "all": "All Technologies"
+  },
+  "contact": {
+    "label": "GET IN TOUCH",
+    "title": "Let's Build Something Exceptional",
+    "subtitle": "Open to senior software engineering opportunities, architectural consulting, and high-impact collaborations.",
+    "name": "Your Name",
+    "email": "Email Address",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending Message...",
+    "successTitle": "Message Sent Successfully",
+    "successText": "Thank you for reaching out! I'll get back to you within 24 hours.",
+    "sendAnother": "Send another message",
+    "directReach": "Direct Connect",
+    "copyEmail": "Copy Email",
+    "emailCopied": "Copied to clipboard!"
+  },
+  "footer": {
+    "tagline": "Senior Software Engineer · Delivering high-performance cloud applications",
+    "builtWith": "Engineered with Angular 21, TypeScript & Signals",
+    "rights": "All rights reserved."
+  }
+}

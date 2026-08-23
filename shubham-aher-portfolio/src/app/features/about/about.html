@@ -1,0 +1,165 @@
+<section class="about section" aria-labelledby="about-title">
+  <div class="container">
+    <app-section-heading
+      appReveal
+      [label]="'about.label' | translate"
+      [heading]="'about.title' | translate"
+      [subtext]="'about.subtitle' | translate"
+    />
+
+    <!-- Editorial Story / Bio Section -->
+    <div class="about__narrative" appReveal [revealDelay]="100">
+      <div class="about__narrative-main">
+        <p class="about__lead">
+          {{ 'about.bioP1' | translate }}
+        </p>
+        <p class="about__body">
+          {{ 'about.bioP2' | translate }}
+        </p>
+
+        <div class="about__cta">
+          <app-button variant="primary" routerLink="/experience" [showArrow]="true" label="View Career History" />
+          <app-button variant="outline" routerLink="/projects" label="Explore Projects" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Impact Metric Strip -->
+    <div class="about__stats" appReveal [revealDelay]="200">
+      <div class="about__stat-item">
+        <span class="about__stat-number">{{ 'about.stats.years' | translate }}</span>
+        <span class="about__stat-label">{{ 'about.stats.yearsLabel' | translate }}</span>
+      </div>
+      <div class="about__stat-divider"></div>
+      <div class="about__stat-item">
+        <span class="about__stat-number">{{ 'about.stats.projects' | translate }}</span>
+        <span class="about__stat-label">{{ 'about.stats.projectsLabel' | translate }}</span>
+      </div>
+      <div class="about__stat-divider"></div>
+      <div class="about__stat-item">
+        <span class="about__stat-number">{{ 'about.stats.uptime' | translate }}</span>
+        <span class="about__stat-label">{{ 'about.stats.uptimeLabel' | translate }}</span>
+      </div>
+      <div class="about__stat-divider"></div>
+      <div class="about__stat-item">
+        <span class="about__stat-number">{{ 'about.stats.perf' | translate }}</span>
+        <span class="about__stat-label">{{ 'about.stats.perfLabel' | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Education & Academic Background Section (All 3 Milestones: B.E., 12th HSC, 10th SSC) -->
+    <div class="about__education" appReveal [revealDelay]="250">
+      <h3 class="about__section-subtitle">{{ 'about.educationTitle' | translate }}</h3>
+
+      <div class="about__education-list">
+        @for (edu of educationList; track edu.degree) {
+          <div class="about__education-card">
+            <div class="about__education-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+
+            <div class="about__education-content">
+              <div class="about__education-top">
+                <div class="about__education-titles">
+                  <h4 class="about__education-degree">{{ edu.degree }}</h4>
+                  <p class="about__education-college">{{ edu.institution }}</p>
+                </div>
+                <div class="about__education-badges">
+                  <span class="about__education-year">{{ edu.year }}</span>
+                  <span class="about__education-grade">{{ edu.grade }}</span>
+                </div>
+              </div>
+              @if (edu.description) {
+                <p class="about__education-desc">{{ edu.description }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Certifications & Accreditations Grid -->
+    <div class="about__certifications" appReveal [revealDelay]="300">
+      <h3 class="about__section-subtitle">{{ 'about.certificationsTitle' | translate }}</h3>
+
+      <div class="about__certs-grid">
+        @for (cert of certificationsList; track cert.name) {
+          <div class="about__cert-badge">
+            <div class="about__cert-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15l-2 5l4-2l4 2l-2-5"/>
+                <circle cx="12" cy="9" r="6"/>
+              </svg>
+            </div>
+            <div class="about__cert-details">
+              <h5 class="about__cert-name">{{ cert.name }}</h5>
+              <span class="about__cert-issuer">{{ cert.issuer }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Spoken / Proficient Languages Section -->
+    <div class="about__languages" appReveal [revealDelay]="320">
+      <h3 class="about__section-subtitle">Languages & Communication</h3>
+
+      <div class="about__languages-grid">
+        @for (lang of languagesList; track lang.name) {
+          <div class="about__language-card">
+            <div class="about__language-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="about__language-info">
+              <h4 class="about__language-name">{{ lang.name }}</h4>
+              <span class="about__language-level">{{ lang.level }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Editorial Engineering Pillars -->
+    <div class="about__pillars" appReveal [revealDelay]="350">
+      <h3 class="about__pillars-heading">{{ 'about.philosophyTitle' | translate }}</h3>
+
+      <div class="about__pillars-grid">
+        <div class="about__pillar-row">
+          <div class="about__pillar-num">01</div>
+          <div class="about__pillar-content">
+            <h4 class="about__pillar-title">{{ 'about.pillars.p1.title' | translate }}</h4>
+            <p class="about__pillar-desc">{{ 'about.pillars.p1.desc' | translate }}</p>
+          </div>
+        </div>
+        <div class="about__pillar-row">
+          <div class="about__pillar-num">02</div>
+          <div class="about__pillar-content">
+            <h4 class="about__pillar-title">{{ 'about.pillars.p2.title' | translate }}</h4>
+            <p class="about__pillar-desc">{{ 'about.pillars.p2.desc' | translate }}</p>
+          </div>
+        </div>
+        <div class="about__pillar-row">
+          <div class="about__pillar-num">03</div>
+          <div class="about__pillar-content">
+            <h4 class="about__pillar-title">{{ 'about.pillars.p3.title' | translate }}</h4>
+            <p class="about__pillar-desc">{{ 'about.pillars.p3.desc' | translate }}</p>
+          </div>
+        </div>
+        <div class="about__pillar-row">
+          <div class="about__pillar-num">04</div>
+          <div class="about__pillar-content">
+            <h4 class="about__pillar-title">{{ 'about.pillars.p4.title' | translate }}</h4>
+            <p class="about__pillar-desc">{{ 'about.pillars.p4.desc' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

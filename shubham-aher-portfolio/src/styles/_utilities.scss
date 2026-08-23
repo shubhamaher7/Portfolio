@@ -1,0 +1,92 @@
+// =============================================================================
+// Utilities — Layout & Spacing
+// =============================================================================
+
+@use 'mixins' as *;
+
+// --- Container ---
+
+.container {
+  @include container;
+}
+
+.container-narrow {
+  @include container-narrow;
+}
+
+// --- Section ---
+
+.section {
+  @include section-padding;
+}
+
+// --- Flex ---
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+// --- Grid ---
+
+.grid {
+  display: grid;
+}
+
+// --- Visibility ---
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden-mobile {
+  @include respond-below('md') {
+    display: none !important;
+  }
+}
+
+.hidden-desktop {
+  @include respond-to('md') {
+    display: none !important;
+  }
+}
+
+// --- Divider ---
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-color);
+  border: none;
+}
