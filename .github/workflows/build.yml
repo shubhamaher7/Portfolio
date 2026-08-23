@@ -23,7 +23,7 @@ jobs:
         run: npm ci
 
       - name: Compile Production Bundle (with GitHub Pages base-href)
-        run: npx ng build --output-path dist/shubham-aher-portfolio --base-href /Portfolio/
+        run: npx ng build --output-path dist/shubham-aher-portfolio --base-href /shubham-aher-portfolio/
 
       - name: Copy index.html to 404.html for GitHub Pages SPA Routing
         run: cp dist/shubham-aher-portfolio/browser/index.html dist/shubham-aher-portfolio/browser/404.html
