@@ -22,8 +22,11 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Compile Production Bundle
-        run: npx ng build --output-path dist/shubham-aher-portfolio
+      - name: Compile Production Bundle (with GitHub Pages base-href)
+        run: npx ng build --output-path dist/shubham-aher-portfolio --base-href /Portfolio/
+
+      - name: Copy index.html to 404.html for GitHub Pages SPA Routing
+        run: cp dist/shubham-aher-portfolio/browser/index.html dist/shubham-aher-portfolio/browser/404.html
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
