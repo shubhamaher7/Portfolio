@@ -1,0 +1,61 @@
+name: "Enterprise Release Pipeline"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================================
+  # STAGE 1: Code Validation & Strict TypeCheck
+  # =========================================================================
+  stage-1-validation:
+    name: "1. Code Validation"
+    uses: ./.github/workflows/validate.yml
+
+  # =========================================================================
+  # STAGE 2: Security & DevSecOps Gate
+  # =========================================================================
+  stage-2-security:
+    name: "2. Security Scan"
+    needs: [stage-1-validation]
+    uses: ./.github/workflows/security.yml
+    secrets: inherit
+
+  # =========================================================================
+  # STAGE 3: Production Build & Artifact Packaging
+  # =========================================================================
+  stage-3-build:
+    name: "3. Build & Package"
+    needs: [stage-2-security]
+    uses: ./.github/workflows/build.yml
+
+  # =========================================================================
+  # STAGE 4: Quality Gate, SonarCloud & Lighthouse
+  # =========================================================================
+  stage-4-quality-gate:
+    name: "4. Quality Gate"
+    needs: [stage-3-build]
+    uses: ./.github/workflows/quality-gate.yml
+    secrets: inherit
+
+  # =========================================================================
+  # STAGE 5: Continuous Deployment to GitHub Pages
+  # =========================================================================
+  stage-5-deployment:
+    name: "5. Production Deploy"
+    needs: [stage-4-quality-gate]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

@@ -1,22 +1,21 @@
-name: Gitleaks Secret Prevention
+name: "Stage 2: Security"
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_call:
+  workflow_dispatch:
 
 jobs:
-  gitleaks:
-    name: Secret Leak Detection
+  security-scan:
+    name: "DevSecOps & Gitleaks Scan"
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Run Gitleaks
+      - name: Secret Leak Detection (Gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,37 @@
+name: "Stage 5: Deployment"
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: "Deploy to GitHub Pages"
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: production-build
+          path: dist/shubham-aher-portfolio/browser
+
+      - name: Setup GitHub Pages Environment
+        uses: actions/configure-pages@v5
+
+      - name: Package Deployment Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'dist/shubham-aher-portfolio/browser'
+
+      - name: Deploy Live Website
+        id: deployment
+        uses: actions/deploy-pages@v4
