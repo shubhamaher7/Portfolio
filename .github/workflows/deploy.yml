@@ -25,7 +25,7 @@ jobs:
           path: dist/shubham-aher-portfolio/browser
 
       - name: Setup GitHub Pages Environment
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Package Deployment Artifact
         uses: actions/upload-pages-artifact@v3
