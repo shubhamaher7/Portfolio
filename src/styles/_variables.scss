@@ -28,6 +28,10 @@
   --border-color-subtle: #1e1e1e;
   --border-color-hover: #3f3f46;
 
+  // --- Navbar ---
+  --nav-scrolled-bg: rgba(10, 10, 10, 0.85);
+  --nav-scrolled-border: #1e1e1e;
+
   // --- Radii ---
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -43,7 +47,7 @@
   --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
 
   // --- Typography ---
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code',
     Consolas, monospace;
@@ -132,6 +136,10 @@
   --border-color: #e5e7eb;
   --border-color-subtle: #f3f4f6;
   --border-color-hover: #d1d5db;
+
+  // --- Navbar ---
+  --nav-scrolled-bg: rgba(255, 255, 255, 0.9);
+  --nav-scrolled-border: #e5e7eb;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);

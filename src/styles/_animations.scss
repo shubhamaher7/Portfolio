@@ -161,47 +161,55 @@
 .reveal {
   opacity: 0;
   transform: translateY(24px);
+  will-change: opacity, transform;
   transition: opacity var(--transition-slower) ease,
               transform var(--transition-slower) ease;
 
   &.revealed {
     opacity: 1;
     transform: translateY(0);
+    will-change: auto;
   }
 }
 
 .reveal-left {
   opacity: 0;
   transform: translateX(-24px);
+  will-change: opacity, transform;
   transition: opacity var(--transition-slower) ease,
               transform var(--transition-slower) ease;
 
   &.revealed {
     opacity: 1;
     transform: translateX(0);
+    will-change: auto;
   }
 }
 
 .reveal-right {
   opacity: 0;
   transform: translateX(24px);
+  will-change: opacity, transform;
   transition: opacity var(--transition-slower) ease,
               transform var(--transition-slower) ease;
 
   &.revealed {
     opacity: 1;
     transform: translateX(0);
+    will-change: auto;
   }
 }
 
 .reveal-scale {
   opacity: 0;
   transform: scale(0.95);
+  will-change: opacity, transform;
   transition: opacity var(--transition-slower) ease,
               transform var(--transition-slower) ease;
 
   &.revealed {
     opacity: 1;
     transform: scale(1);
+    will-change: auto;
   }
 }

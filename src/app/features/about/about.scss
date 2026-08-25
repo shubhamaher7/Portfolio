@@ -50,12 +50,13 @@
 
     @include respond-below('lg') {
       grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-8);
+      gap: var(--space-6);
       padding: var(--space-6);
     }
 
     @include respond-below('sm') {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
     }
   }
 
@@ -281,19 +282,30 @@
     gap: var(--space-4);
 
     @include respond-below('md') {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    @include respond-below('sm') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
     }
   }
 
   &__language-card {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-6);
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
     background-color: var(--surface-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
     @include transition(border-color, transform, box-shadow);
+    contain: layout style;
+
+    @include respond-below('sm') {
+      padding: var(--space-3) var(--space-4);
+    }
 
     @include hover {
       border-color: var(--color-accent);

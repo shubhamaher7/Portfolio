@@ -10,16 +10,13 @@
   transition: background-color var(--transition-base),
               border-color var(--transition-base),
               backdrop-filter var(--transition-base);
+  // Compensate for scrollbar-lock padding so navbar doesn't shift
+  padding-right: inherit;
 
   &.scrolled {
-    background-color: rgba(10, 10, 10, 0.85);
+    background-color: var(--nav-scrolled-bg);
     @include glass(16px);
-    border-bottom: 1px solid var(--border-color-subtle);
-
-    [data-theme='light'] & {
-      background-color: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px solid var(--border-color);
-    }
+    border-bottom: 1px solid var(--nav-scrolled-border);
   }
 
   &__inner {
@@ -367,22 +364,28 @@
 
   &__mobile-languages {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-2);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
   }
 
   &__mobile-lang-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: 8px 14px;
-    font-size: var(--font-small);
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.04em;
     border-radius: var(--radius-full);
     border: 1px solid var(--border-color);
     background-color: var(--surface-secondary);
     color: var(--text-secondary);
     cursor: pointer;
+    white-space: nowrap;
+    @include transition(border-color, background-color, color);
 
     &.active {
       background-color: var(--color-accent);

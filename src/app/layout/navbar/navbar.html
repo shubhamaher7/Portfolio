@@ -184,7 +184,7 @@
         </li>
       </ul>
 
-      <!-- Mobile Language Selection (Clean text buttons) -->
+      <!-- Mobile Language Selection (Compact code-only badges) -->
       <div class="navbar__mobile-languages">
         @for (lang of i18n.languages; track lang.code) {
           <button
@@ -192,9 +192,9 @@
             class="navbar__mobile-lang-btn"
             [class.active]="i18n.lang() === lang.code"
             (click)="selectLanguage(lang.code)"
+            [attr.aria-label]="lang.label"
           >
-            <span>{{ lang.label }}</span>
-            <span class="mobile-lang-code">({{ lang.code.toUpperCase() }})</span>
+            {{ lang.code.toUpperCase() }}
           </button>
         }
       </div>

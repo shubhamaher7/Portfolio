@@ -449,7 +449,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
 ];
 
 export const QUICK_FACTS: readonly QuickFact[] = [
-  { label: 'Experience', value: '3+ Years', icon: 'briefcase' },
+  { label: 'Experience', value: '3.5+ Years', icon: 'briefcase' },
   { label: 'Specialization', value: 'Angular & Node.js', icon: 'code' },
   { label: 'Cloud', value: 'AWS & Serverless', icon: 'cloud' },
   { label: 'Development', value: 'Full Stack', icon: 'layers' },

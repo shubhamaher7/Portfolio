@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, HostListener, ElementRef } from '@angular/core';
+import { Component, inject, signal, computed, HostListener, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../../core/services/theme.service';
 import { ScrollService } from '../../core/services/scroll.service';
@@ -16,6 +16,7 @@ import { SITE_CONFIG } from '../../core/constants/site-data';
   imports: [RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navbar {
   private readonly elementRef = inject(ElementRef);
@@ -59,7 +60,14 @@ export class Navbar {
   toggleMobileMenu(): void {
     this.mobileMenuOpen.update((open) => !open);
     if (typeof document !== 'undefined') {
-      document.body.style.overflow = this.mobileMenuOpen() ? 'hidden' : '';
+      if (this.mobileMenuOpen()) {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.overflow = 'hidden';
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      } else {
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }
     }
   }
 
@@ -67,6 +75,7 @@ export class Navbar {
     this.mobileMenuOpen.set(false);
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
     }
   }
 }

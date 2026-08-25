@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { ButtonComponent } from '../../shared/components/button/button';
@@ -13,6 +13,7 @@ import { PAGE_META, EDUCATION, CERTIFICATIONS, LANGUAGES } from '../../core/cons
   imports: [SectionHeading, RevealDirective, ButtonComponent, TranslatePipe],
   templateUrl: './about.html',
   styleUrl: './about.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class About implements OnInit {
   private readonly seo = inject(SeoService);
